@@ -5,9 +5,13 @@
 프로젝트 루트 디렉토리(`MyF1/`)에 `.env` 파일을 생성하고 다음 내용을 추가하세요:
 
 ```
-AMADEUS_API_KEY=QCyEqg1NE2GqBZdgcu8dS5eQR6mIaxgq
-AMADEUS_API_SECRET=RdmgVfMvU359sCAm
+MYSQL_USER=root
+MYSQL_PASSWORD=your-mysql-password
+AMADEUS_API_KEY=your-amadeus-api-key
+AMADEUS_API_SECRET=your-amadeus-api-secret
 ```
+
+Amadeus 키는 [Amadeus for Developers](https://developers.amadeus.com/)에서 본인 계정으로 발급받아 넣습니다. 실제 값은 이 문서나 저장소에 적지 않습니다.
 
 ## 중요 사항
 
@@ -24,10 +28,10 @@ AMADEUS_API_SECRET=RdmgVfMvU359sCAm
 3. "환경 변수" 버튼 클릭
 4. "새로 만들기"를 클릭하여 다음 변수 추가:
    - 변수 이름: `AMADEUS_API_KEY`
-   - 변수 값: `QCyEqg1NE2GqBZdgcu8dS5eQR6mIaxgq`
+   - 변수 값: 발급받은 Amadeus API Key
 5. 다시 "새로 만들기"를 클릭하여 다음 변수 추가:
    - 변수 이름: `AMADEUS_API_SECRET`
-   - 변수 값: `RdmgVfMvU359sCAm`
+   - 변수 값: 발급받은 Amadeus API Secret
 6. 확인을 클릭하고 컴퓨터를 재시작
 
 ## 확인 방법
