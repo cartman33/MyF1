@@ -6,9 +6,15 @@
 const axios = require('axios'); // HTTP 요청을 보내기 위한 라이브러리
 const qs = require('qs');       // 데이터를 URL 인코딩 형식(key=value)으로 변환해주는 라이브러리
 
-// 본인의 API 인증 정보 (보안상 원래는 .env 파일에 넣어야 하지만, 테스트를 위해 변수로 설정합니다)
-const CLIENT_ID = 'QCyEqg1NE2GqBZdgcu8dS5eQR6mIaxgq';
-const CLIENT_SECRET = 'RdmgVfMvU359sCAm';
+// API 인증 정보는 코드에 적지 않고 환경 변수에서 읽습니다.
+// 예) AMADEUS_API_KEY=... AMADEUS_API_SECRET=... node scripts/test-amadeus-api.js
+const CLIENT_ID = process.env.AMADEUS_API_KEY;
+const CLIENT_SECRET = process.env.AMADEUS_API_SECRET;
+
+if (!CLIENT_ID || !CLIENT_SECRET) {
+    console.error('환경 변수 AMADEUS_API_KEY, AMADEUS_API_SECRET을 설정한 뒤 실행하세요.');
+    process.exit(1);
+}
 
 // 메인 테스트 함수 정의 (비동기 함수 async 사용)
 async function runTest() {
